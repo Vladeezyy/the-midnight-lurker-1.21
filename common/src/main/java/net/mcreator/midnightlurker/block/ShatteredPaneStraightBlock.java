@@ -1,6 +1,8 @@
 
 package net.mcreator.midnightlurker.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import net.minecraft.world.level.LevelAccessor;
 
 import net.minecraft.world.level.LevelReader;
@@ -17,7 +19,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -47,7 +48,7 @@ public class ShatteredPaneStraightBlock extends Block implements EntityBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
 	public ShatteredPaneStraightBlock(BlockBehaviour.Properties properties) {
-		super(properties.instrument(NoteBlockInstrument.HAT).sound(SoundType.GLASS).strength(1000f).noCollision().noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
+		super(properties.instrument(NoteBlockInstrument.HAT).sound(BlockSoundSets.GLASS).strength(1000f).noCollision().noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
 	}
 

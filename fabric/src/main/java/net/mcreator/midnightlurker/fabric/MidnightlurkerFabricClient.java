@@ -1,12 +1,18 @@
 package net.mcreator.midnightlurker.fabric;
 
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 
 import net.minecraft.client.Minecraft;
@@ -42,7 +48,7 @@ public final class MidnightlurkerFabricClient implements ClientModInitializer {
 		LurkerBus.post(new EntityRenderersEvent.RegisterRenderers(new EntityRenderersEvent.RegisterRenderers.Sink() {
 			@Override
 			public <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
-				EntityRendererRegistry.register(type, provider);
+				Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
 			}
 		}));
 		LurkerBus.post(new EntityRenderersEvent.RegisterLayerDefinitions((location, definition) -> ModelLayerRegistry.registerModelLayer(location, definition::get)));
@@ -52,11 +58,16 @@ public final class MidnightlurkerFabricClient implements ClientModInitializer {
 				ParticleProviderRegistry.getInstance().register(type, registration::create);
 			}
 		}));
-		LurkerBus.post(new RegisterMenuScreensEvent(MenuScreens::register));
+		LurkerBus.post(new RegisterMenuScreensEvent(new RegisterMenuScreensEvent.Sink() {
+			@Override
+			public <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void register(MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, U> constructor) {
+				Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(type), constructor);
+			}
+		}));
 
 		ClientTickEvents.END_CLIENT_TICK.register(minecraft -> LurkerBus.post(new ClientTickEvent.Post()));
 		ScreenEvents.AFTER_INIT.register((minecraft, screen, width, height) -> ScreenEvents.afterExtract(screen)
-				.register((s, guiGraphics, mouseX, mouseY, partialTick) -> LurkerBus.post(new ScreenEvent.Render.Post(s, guiGraphics))));
+				.register((s, guiGraphics) -> LurkerBus.post(new ScreenEvent.Render.Post(s, guiGraphics))));
 		ClientEntityEvents.ENTITY_LOAD.register((entity, level) -> LurkerBus.post(new EntityJoinLevelEvent(entity, level)));
 		ClientEntityEvents.ENTITY_UNLOAD.register((entity, level) -> LurkerBus.post(new EntityLeaveLevelEvent(entity, level)));
 	}

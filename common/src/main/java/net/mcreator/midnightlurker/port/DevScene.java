@@ -55,6 +55,7 @@ public final class DevScene {
 	private static final List<Step> STEPS = new ArrayList<>();
 	private static boolean opened;
 	private static int tick, checks, failures;
+	private static int lastServerTick = -1;
 	private static BlockPos stage;
 
 	private static void at(int t, Consumer<Minecraft> action) {
@@ -112,6 +113,9 @@ public final class DevScene {
 		at(t += 15, mc -> {
 			shot(mc, "inventory");
 			checkNoMissingTexture(mc, "inventory");
+			long eggs = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(net.minecraft.world.item.CreativeModeTabs.SPAWN_EGGS).getDisplayItems().stream()
+					.filter(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals(MidnightlurkerMod.MODID)).count();
+			check("the mod's spawn eggs are in the vanilla tab", eggs > 0, eggs);
 		});
 		at(t += 5, mc -> mc.gui.setScreen(null));
 		at(t += 5, mc -> server(mc, p -> {
@@ -173,6 +177,11 @@ public final class DevScene {
 		mc.gui.toastManager().clear();
 		if (mc.gui.screen() instanceof PauseScreen)
 			mc.gui.setScreen(null);
+		// the timeline follows the server: right after the start it runs behind the client
+		int serverTicks = mc.getSingleplayerServer().getTickCount();
+		if (serverTicks == lastServerTick)
+			return;
+		lastServerTick = serverTicks;
 		tick++;
 		for (Step step : STEPS) {
 			if (step.at() == tick) {

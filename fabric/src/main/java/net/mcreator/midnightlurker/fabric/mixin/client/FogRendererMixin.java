@@ -21,11 +21,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(FogRenderer.class)
 abstract class FogRendererMixin {
 	@Inject(method = "setupFog", at = @At("RETURN"))
-	private void midnightlurker$renderFog(Camera camera, int renderDistance, DeltaTracker deltaTracker, float darkenWorld, ClientLevel level, CallbackInfoReturnable<FogData> cir) {
+	private void midnightlurker$renderFog(Camera camera, int renderDistance, DeltaTracker deltaTracker, float darkenWorld, ClientLevel level, boolean createBossFog, CallbackInfoReturnable<FogData> cir) {
 		if (!LurkerBus.hasListeners(ViewportEvent.RenderFog.class))
 			return;
 		FogData fogData = cir.getReturnValue();
-		FogType fogType = camera.getFluidInCamera() == FogType.NONE ? FogType.ATMOSPHERIC : camera.getFluidInCamera();
+		FogType fogType = camera.getFogType() == FogType.NONE ? FogType.ATMOSPHERIC : camera.getFogType();
 		ViewportEvent.RenderFog event = new ViewportEvent.RenderFog(fogType, camera, deltaTracker.getGameTimeDeltaPartialTick(false), fogData.environmentalStart, fogData.environmentalEnd);
 		LurkerBus.post(event);
 		fogData.environmentalStart = event.getNearPlaneDistance();

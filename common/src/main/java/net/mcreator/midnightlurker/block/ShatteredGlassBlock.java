@@ -1,6 +1,8 @@
 
 package net.mcreator.midnightlurker.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import net.minecraft.world.level.LevelReader;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -12,7 +14,6 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
@@ -32,7 +33,7 @@ import java.util.Collections;
 
 public class ShatteredGlassBlock extends Block {
 	public ShatteredGlassBlock(BlockBehaviour.Properties properties) {
-		super(properties.instrument(NoteBlockInstrument.HAT).sound(SoundType.GLASS).strength(1000f).noCollision().noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
+		super(properties.instrument(NoteBlockInstrument.HAT).sound(BlockSoundSets.GLASS).strength(1000f).noCollision().noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
 	}
 
 		public boolean shouldDisplayFluidOverlay(BlockState state, BlockAndLightGetter world, BlockPos pos, FluidState fluidstate) {

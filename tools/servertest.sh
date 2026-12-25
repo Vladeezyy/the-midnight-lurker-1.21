@@ -4,21 +4,31 @@
 cd "$(dirname "$0")/.."
 LOADER=${LOADER:-neoforge}
 case $LOADER in
-	neoforge) PROC='fml.modFolders=midnightlurker' ;;
-	fabric) PROC="$(basename "$PWD")/(fabric/)?\.gradle/loom-cache" ;;
+	# this checkout's own game only: other checkouts run at the same time
+	neoforge) PROC="fml\.modFolders=midnightlurker%%$(printf '%s' "$PWD" | sed 's/[.+]/\\&/g')/" ;;
+	fabric) PROC="fabric\.dli\.config=.*$(basename "$PWD" | sed 's/ /@@0020/g; s/[.+]/\\&/g')/" ;;
 	*) echo "LOADER must be neoforge or fabric"; exit 2 ;;
 esac
+# its own port (PORT=...): dev servers of other projects take 25565
+PORT=${PORT:-25632}
 LOG=build-server-$LOADER.log
 pkill -f "$PROC" 2>/dev/null
 mkdir -p $LOADER/run && echo "eula=true" > $LOADER/run/eula.txt
+if [ -f $LOADER/run/server.properties ]; then
+	sed -i.bak "s/^server-port=.*/server-port=$PORT/" $LOADER/run/server.properties && rm -f $LOADER/run/server.properties.bak
+else
+	echo "server-port=$PORT" > $LOADER/run/server.properties
+fi
 rm -rf $LOADER/run/world $LOG
-./gradlew :$LOADER:runServer --console=plain > $LOG 2>&1 &
-i=0
-until grep -qE 'Done \(|crash report has been saved|Minecraft Crash Report|Failed to start|Registry loading errors|BUILD FAILED|FAILED TO BIND|Could not create the Java Virtual Machine' $LOG 2>/dev/null || [ $i -gt 300 ]; do sleep 2; i=$((i+1)); done
+. tools/watchdog.sh
+kill_dev() { pkill -f "$PROC" 2>/dev/null; }
+./gradlew :$LOADER:runServer --console=plain < /dev/null > $LOG 2>&1 &
+wait_started $LOG 'Registry loading errors|FAILED TO BIND|Could not create the Java Virtual Machine'
+code=$?
 sleep 3
 pkill -f "$PROC" 2>/dev/null; sleep 2; pkill -9 -f "$PROC" 2>/dev/null
 wait 2>/dev/null
-[ $i -gt 300 ] && echo "TIMEOUT (no Done / crash in 10 min)"
 grep -E 'Done \(|Minecraft Crash Report|Failed to start|Registry loading errors|FAILED TO BIND' $LOG | head -3
 echo "--- errors"
 grep -E '/(ERROR|FATAL)\]|\[.*(ERROR|FATAL).*\]|Caused by|Exception:' $LOG | sed -E 's/^\[[^]]*\] //' | cut -c1-300 | sort | uniq -c | sort -rn | head -${1:-40}
+[ $code -eq 0 ] && grep -q 'Done (' $LOG

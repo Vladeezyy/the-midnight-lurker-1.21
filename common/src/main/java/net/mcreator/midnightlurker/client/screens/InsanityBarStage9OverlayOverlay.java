@@ -1,7 +1,8 @@
 
 package net.mcreator.midnightlurker.client.screens;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+
 
 import net.mcreator.midnightlurker.port.bus.EventBusSubscriber;
 import net.mcreator.midnightlurker.port.bus.SubscribeEvent;
@@ -39,7 +40,7 @@ public class InsanityBarStage9OverlayOverlay {
 				z = entity.getZ();
 			}
 			if (InsanityBarStage7Procedure.execute(world, x, y, z, entity)) {
-				event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("midnightlurker:textures/screens/insanitystage7.png"), 0, 0, 0, 0, w, h, w, h);
+				event.getGuiGraphics().blit(GuiPipeline.TEXTURED, Identifier.parse("midnightlurker:textures/screens/insanitystage7.png"), 0, 0, 0, 0, w, h, w, h);
 			}
 		}
 	}

@@ -2,19 +2,19 @@
 
 <img src="docs/images/logo.png" width="160" alt="The Midnight Lurker logo">
 
-# The Midnight Lurker — NeoForge + Fabric 26.3
+# The Midnight Lurker — NeoForge + Fabric 26.4
 
 **Something is watching you at night. Don't look back.**
 
-[![Minecraft 26.3](https://img.shields.io/badge/Minecraft-26.3-3c8527)](https://www.minecraft.net)
-[![NeoForge 26.3](https://img.shields.io/badge/NeoForge-26.3.0.97%2B-e0682b)](https://neoforged.net)
-[![Fabric 26.3](https://img.shields.io/badge/Fabric-Loader%200.19.5%2B-dbd0b4)](https://fabricmc.net)
-[![GeckoLib 5.5](https://img.shields.io/badge/requires-GeckoLib%205.5.7%2B-8a2be2)](https://modrinth.com/mod/geckolib)
+[![Minecraft 26.4](https://img.shields.io/badge/Minecraft-26.4-3c8527)](https://www.minecraft.net)
+[![NeoForge 26.4](https://img.shields.io/badge/NeoForge-26.4.0.34--beta%2B-e0682b)](https://neoforged.net)
+[![Fabric 26.4](https://img.shields.io/badge/Fabric-Loader%200.20.1%2B-dbd0b4)](https://fabricmc.net)
+[![GeckoLib 5.6](https://img.shields.io/badge/requires-GeckoLib%205.6%2B-8a2be2)](https://modrinth.com/mod/geckolib)
 [![License LGPL-3.0](https://img.shields.io/badge/license-LGPL--3.0-blue)](LICENSE)
 
 An unofficial port of **[The Midnight Lurker](https://www.curseforge.com/minecraft/mc-mods/the-midnight-lurker)** 3.3.7
-by **Voxla** from Forge 1.20.1 to **NeoForge and Fabric 26.3**, with all of its content. Other Minecraft versions are on
-the branches of this repository: `main` (1.21.1), `mc/1.21.11`, `mc/26.1.2`, `mc/26.2`, `mc/26.3`.
+by **Voxla** from Forge 1.20.1 to **NeoForge and Fabric 26.4**, with all of its content. Other Minecraft versions are on
+the branches of this repository: `main` (1.21.1), `mc/1.21.11`, `mc/26.1.2`, `mc/26.2`, `mc/26.3`, `mc/26.4`.
 
 <img src="docs/images/entities_close.jpg" width="49%" alt="Midnight Lurkers">
 <img src="docs/images/entities.jpg" width="49%" alt="Every kind of Lurker">
@@ -35,12 +35,12 @@ outcast villager tells you how to keep your mind.
 ## Requirements
 
 **NeoForge**
-- **NeoForge 26.3.0.97** or newer for Minecraft **26.3** (Java 25).
-- **[GeckoLib](https://modrinth.com/mod/geckolib)** (5.5.7 or newer, NeoForge 26.3).
+- **NeoForge 26.4.0.34-beta** or newer for Minecraft **26.4** / **26.4.1** (Java 25).
+- **[GeckoLib](https://modrinth.com/mod/geckolib)** (5.6 or newer, NeoForge 26.4).
 
 **Fabric**
-- **Fabric Loader 0.19.5** or newer for Minecraft **26.3** (Java 25) and **[Fabric API](https://modrinth.com/mod/fabric-api)** 0.164.0 or newer.
-- **[GeckoLib](https://modrinth.com/mod/geckolib)** (5.5.7 or newer, Fabric 26.3).
+- **Fabric Loader 0.20.1** or newer for Minecraft **26.4** / **26.4.1** (Java 25) and **[Fabric API](https://modrinth.com/mod/fabric-api)** 0.169.3 or newer.
+- **[GeckoLib](https://modrinth.com/mod/geckolib)** (5.6 or newer, Fabric 26.4).
 
 Needed on both the client and the server.
 
@@ -76,7 +76,7 @@ new in the port (not by native speakers). The original's French, Italian, Icelan
 
 [LGPL-3.0-only](LICENSE). The original mod is MIT-licensed: its text and copyright are in
 [licenses/LICENSE-MIT](licenses/LICENSE-MIT), and every file of the original keeps it. The Midnight Lurker, its art,
-models, sounds and story: **Voxla**, with Whirlygig and Z3R0TW0 (made with MCreator). Port to NeoForge 1.21.1 – 26.3:
+models, sounds and story: **Voxla**, with Whirlygig and Z3R0TW0 (made with MCreator). Port to NeoForge 1.21.1 – 26.4:
 Vladeezyy. Please download the port only from its official pages.
 
 </details>
@@ -95,12 +95,12 @@ Vladeezyy. Please download the port only from its official pages.
 ## Требования
 
 **NeoForge**
-- **NeoForge 26.3.0.97** или новее для Minecraft **26.3** (Java 25).
-- **[GeckoLib](https://modrinth.com/mod/geckolib)** (5.5.7 или новее, NeoForge 26.3).
+- **NeoForge 26.4.0.34-beta** или новее для Minecraft **26.4** / **26.4.1** (Java 25).
+- **[GeckoLib](https://modrinth.com/mod/geckolib)** (5.6 или новее, NeoForge 26.4).
 
 **Fabric**
-- **Fabric Loader 0.19.5** или новее для Minecraft **26.3** (Java 25) и **[Fabric API](https://modrinth.com/mod/fabric-api)** 0.164.0 или новее.
-- **[GeckoLib](https://modrinth.com/mod/geckolib)** (5.5.7 или новее, Fabric 26.3).
+- **Fabric Loader 0.20.1** или новее для Minecraft **26.4** / **26.4.1** (Java 25) и **[Fabric API](https://modrinth.com/mod/fabric-api)** 0.169.3 или новее.
+- **[GeckoLib](https://modrinth.com/mod/geckolib)** (5.6 или новее, Fabric 26.4).
 
 Нужен и на клиенте, и на сервере.
 
@@ -136,7 +136,7 @@ English · Русский · Українська · Deutsch · Español · Port
 
 [LGPL-3.0-only](LICENSE). Оригинал под лицензией MIT: её текст и копирайт — в [licenses/LICENSE-MIT](licenses/LICENSE-MIT),
 и все файлы оригинала остаются под ней. The Midnight Lurker, графика, модели, звуки и история: **Voxla**, вместе с
-Whirlygig и Z3R0TW0 (сделано в MCreator). Порт на NeoForge 1.21.1 – 26.3: Vladeezyy. Пожалуйста, скачивайте порт только с его
+Whirlygig и Z3R0TW0 (сделано в MCreator). Порт на NeoForge 1.21.1 – 26.4: Vladeezyy. Пожалуйста, скачивайте порт только с его
 официальных страниц.
 
 </details>

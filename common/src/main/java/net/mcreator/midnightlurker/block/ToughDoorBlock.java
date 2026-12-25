@@ -1,6 +1,8 @@
 
 package net.mcreator.midnightlurker.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.material.MapColor;
@@ -10,7 +12,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.BlockGetter;
@@ -29,7 +30,7 @@ import java.util.Collections;
 
 public class ToughDoorBlock extends DoorBlock {
 	public ToughDoorBlock(BlockBehaviour.Properties properties) {
-		super(BlockSetType.STONE, properties.instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.METAL).sound(SoundType.METAL).strength(6f, 8f).requiresCorrectToolForDrops().noOcclusion().isRedstoneConductor((bs, br, bp) -> false)
+		super(BlockSetType.STONE, properties.instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.METAL).sound(BlockSoundSets.METAL).strength(6f, 8f).requiresCorrectToolForDrops().noOcclusion().isRedstoneConductor((bs, br, bp) -> false)
 				.dynamicShape());
 	}
 

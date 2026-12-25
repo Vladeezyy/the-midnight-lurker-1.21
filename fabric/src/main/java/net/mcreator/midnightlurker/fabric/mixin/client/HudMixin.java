@@ -3,7 +3,6 @@ package net.mcreator.midnightlurker.fabric.mixin.client;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -21,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Hud.class)
 abstract class HudMixin {
 	@Inject(method = "extractRenderState", at = @At("HEAD"))
-	private void midnightlurker$renderPre(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void midnightlurker$renderPre(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
 		LurkerBus.post(new RenderGuiEvent.Pre(guiGraphics));
 	}
 

@@ -1,5 +1,7 @@
 package net.mcreator.midnightlurker.network;
 
+import net.minecraft.core.HolderGetter;
+
 import net.mcreator.midnightlurker.port.bus.PlayerEvent;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -33,7 +35,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.io.IOException;
 import java.util.List;
-import net.minecraft.core.HolderLookup;
 
 import net.mcreator.midnightlurker.MidnightlurkerMod;
 import net.mcreator.midnightlurker.port.PortUtil;
@@ -141,13 +142,13 @@ public class MidnightlurkerModVariables {
 		public double midnighthealthboost = 0;
 		public boolean lurkerdevoverlay = false;
 
-		public static WorldVariables load(CompoundTag tag, HolderLookup.Provider lookupProvider) {
+		public static WorldVariables load(CompoundTag tag, HolderGetter.Provider lookupProvider) {
 			WorldVariables data = new WorldVariables();
 			data.read(tag, lookupProvider);
 			return data;
 		}
 
-		public void read(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
+		public void read(CompoundTag nbt, HolderGetter.Provider lookupProvider) {
 			midnightlurkeroverhauledrewardrandom = nbt.getDoubleOr("midnightlurkeroverhauledrewardrandom", 0);
 			midnightlurkeroverhauledinsanitytimer = nbt.getDoubleOr("midnightlurkeroverhauledinsanitytimer", 0);
 			midnightlurkeroverhauledinstage = nbt.getDoubleOr("midnightlurkeroverhauledinstage", 0);
@@ -158,7 +159,7 @@ public class MidnightlurkerModVariables {
 			lurkerdevoverlay = nbt.getBooleanOr("lurkerdevoverlay", false);
 		}
 
-		public CompoundTag save(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
+		public CompoundTag save(CompoundTag nbt, HolderGetter.Provider lookupProvider) {
 			nbt.putDouble("midnightlurkeroverhauledrewardrandom", midnightlurkeroverhauledrewardrandom);
 			nbt.putDouble("midnightlurkeroverhauledinsanitytimer", midnightlurkeroverhauledinsanitytimer);
 			nbt.putDouble("midnightlurkeroverhauledinstage", midnightlurkeroverhauledinstage);
@@ -196,16 +197,16 @@ public class MidnightlurkerModVariables {
 			return legacy != null ? load(legacy, null) : new MapVariables();
 		}, CompoundTag.CODEC.xmap(tag -> load(tag, null), data -> data.save(new CompoundTag(), null)), DataFixTypes.SAVED_DATA_WANDERING_TRADER);
 
-		public static MapVariables load(CompoundTag tag, HolderLookup.Provider lookupProvider) {
+		public static MapVariables load(CompoundTag tag, HolderGetter.Provider lookupProvider) {
 			MapVariables data = new MapVariables();
 			data.read(tag, lookupProvider);
 			return data;
 		}
 
-		public void read(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
+		public void read(CompoundTag nbt, HolderGetter.Provider lookupProvider) {
 		}
 
-		public CompoundTag save(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
+		public CompoundTag save(CompoundTag nbt, HolderGetter.Provider lookupProvider) {
 			return nbt;
 		}
 
@@ -244,7 +245,7 @@ public class MidnightlurkerModVariables {
 	}
 
 	// 1.21.5: SavedData has no save(CompoundTag) of its own any more
-	static CompoundTag saveData(SavedData data, HolderLookup.Provider lookupProvider) {
+	static CompoundTag saveData(SavedData data, HolderGetter.Provider lookupProvider) {
 		return data instanceof MapVariables mapVariables ? mapVariables.save(new CompoundTag(), lookupProvider) : ((WorldVariables) data).save(new CompoundTag(), lookupProvider);
 	}
 
@@ -253,7 +254,7 @@ public class MidnightlurkerModVariables {
 		public static final StreamCodec<RegistryFriendlyByteBuf, SavedDataSyncMessage> STREAM_CODEC = StreamCodec.of((RegistryFriendlyByteBuf buffer, SavedDataSyncMessage message) -> {
 			buffer.writeInt(message.dataType);
 			if (message.data != null)
-				buffer.writeNbt(saveData(message.data, buffer.registryAccess()));
+				buffer.writeNbt(saveData(message.data, buffer.registries()));
 		}, (RegistryFriendlyByteBuf buffer) -> {
 			int dataType = buffer.readInt();
 			CompoundTag nbt = buffer.readNbt();
@@ -261,9 +262,9 @@ public class MidnightlurkerModVariables {
 			if (nbt != null) {
 				data = dataType == 0 ? new MapVariables() : new WorldVariables();
 				if (data instanceof MapVariables mapVariables)
-					mapVariables.read(nbt, buffer.registryAccess());
+					mapVariables.read(nbt, buffer.registries());
 				else if (data instanceof WorldVariables worldVariables)
-					worldVariables.read(nbt, buffer.registryAccess());
+					worldVariables.read(nbt, buffer.registries());
 			}
 			return new SavedDataSyncMessage(dataType, data);
 		});
@@ -275,7 +276,7 @@ public class MidnightlurkerModVariables {
 
 		/** Client thread */
 		public static void handleData(final SavedDataSyncMessage message) {
-			HolderLookup.Provider registries = PortUtil.clientRegistries.get();
+			HolderGetter.Provider registries = PortUtil.clientRegistries.get();
 			if (message.data != null && registries != null) {
 				if (message.dataType == 0)
 					MapVariables.clientSide.read(saveData(message.data, registries), registries);
@@ -333,7 +334,7 @@ public class MidnightlurkerModVariables {
 			encounternumber = input.getDoubleOr("encounternumber", 0);
 		}
 
-		public CompoundTag serializeNBT(HolderLookup.Provider lookupProvider) {
+		public CompoundTag serializeNBT(HolderGetter.Provider lookupProvider) {
 			CompoundTag nbt = new CompoundTag();
 			nbt.putDouble("DeathJumpActive", DeathJumpActive);
 			nbt.putDouble("DeathJumpTimer", DeathJumpTimer);
@@ -351,7 +352,7 @@ public class MidnightlurkerModVariables {
 			return nbt;
 		}
 
-		public void deserializeNBT(HolderLookup.Provider lookupProvider, CompoundTag nbt) {
+		public void deserializeNBT(HolderGetter.Provider lookupProvider, CompoundTag nbt) {
 			DeathJumpActive = nbt.getDoubleOr("DeathJumpActive", 0);
 			DeathJumpTimer = nbt.getDoubleOr("DeathJumpTimer", 0);
 			DeathJumpShake = nbt.getDoubleOr("DeathJumpShake", 0);
@@ -376,9 +377,9 @@ public class MidnightlurkerModVariables {
 	public record PlayerVariablesSyncMessage(PlayerVariables data) implements CustomPacketPayload {
 		public static final Type<PlayerVariablesSyncMessage> TYPE = new Type<>(Identifier.fromNamespaceAndPath(MidnightlurkerMod.MODID, "player_variables_sync"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, PlayerVariablesSyncMessage> STREAM_CODEC = StreamCodec
-				.of((RegistryFriendlyByteBuf buffer, PlayerVariablesSyncMessage message) -> buffer.writeNbt(message.data().serializeNBT(buffer.registryAccess())), (RegistryFriendlyByteBuf buffer) -> {
+				.of((RegistryFriendlyByteBuf buffer, PlayerVariablesSyncMessage message) -> buffer.writeNbt(message.data().serializeNBT(buffer.registries())), (RegistryFriendlyByteBuf buffer) -> {
 					PlayerVariablesSyncMessage message = new PlayerVariablesSyncMessage(new PlayerVariables());
-					message.data.deserializeNBT(buffer.registryAccess(), buffer.readNbt());
+					message.data.deserializeNBT(buffer.registries(), buffer.readNbt());
 					return message;
 				});
 

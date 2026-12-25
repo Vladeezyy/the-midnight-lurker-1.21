@@ -17,7 +17,7 @@ import net.mcreator.midnightlurker.procedures.DevoverlaynegativeProcedure;
 public class DevOverlay2Command {
 	@SubscribeEvent
 	public static void registerCommand(RegisterCommandsEvent event) {
-		event.getDispatcher().register(Commands.literal("midnightlurker:dev_overlay_false").requires(Commands.hasPermission(Commands.LEVEL_OWNERS)).executes(arguments -> {
+		event.getDispatcher().register(Commands.literal("midnightlurker:dev_overlay_false").requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_OWNERS)).executes(arguments -> {
 			ServerLevel world = arguments.getSource().getLevel();
 			double x = arguments.getSource().getPosition().x();
 			double y = arguments.getSource().getPosition().y();

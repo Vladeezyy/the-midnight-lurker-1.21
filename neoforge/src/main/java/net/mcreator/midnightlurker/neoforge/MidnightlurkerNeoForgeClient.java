@@ -1,13 +1,19 @@
 package net.mcreator.midnightlurker.neoforge;
 
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderHudEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientMobEffectExtensions;
@@ -39,27 +45,13 @@ public final class MidnightlurkerNeoForgeClient {
 		PortUtil.clientRegistries = () -> Minecraft.getInstance().level == null ? null : Minecraft.getInstance().level.registryAccess();
 		PortUtil.clientPlayer = () -> Minecraft.getInstance().player;
 
-		modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> LurkerBus.post(new net.mcreator.midnightlurker.port.bus.EntityRenderersEvent.RegisterRenderers(
-				new net.mcreator.midnightlurker.port.bus.EntityRenderersEvent.RegisterRenderers.Sink() {
-					@Override
-					public <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
-						event.registerEntityRenderer(type, provider);
-					}
-				})));
+		modBus.addListener(MidnightlurkerNeoForgeClient::registerClientEntries);
 		modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> LurkerBus.post(new net.mcreator.midnightlurker.port.bus.EntityRenderersEvent.RegisterLayerDefinitions(event::registerLayerDefinition)));
-		modBus.addListener((RegisterParticleProvidersEvent event) -> LurkerBus.post(new net.mcreator.midnightlurker.port.bus.RegisterParticleProvidersEvent(
-				new net.mcreator.midnightlurker.port.bus.RegisterParticleProvidersEvent.Sink() {
-					@Override
-					public <T extends ParticleOptions> void register(ParticleType<T> type, ParticleResources.SpriteParticleRegistration<T> registration) {
-						event.registerSpriteSet(type, registration);
-					}
-				})));
-		modBus.addListener((RegisterMenuScreensEvent event) -> LurkerBus.post(new net.mcreator.midnightlurker.port.bus.RegisterMenuScreensEvent(event::register)));
 		modBus.addListener(MidnightlurkerNeoForgeClient::registerClientExtensions);
 
 		IEventBus bus = NeoForge.EVENT_BUS;
 		bus.addListener((ClientTickEvent.Post event) -> LurkerBus.post(new net.mcreator.midnightlurker.port.bus.ClientTickEvent.Post()));
-		bus.addListener((RenderGuiEvent.Pre event) -> LurkerBus.post(new net.mcreator.midnightlurker.port.bus.RenderGuiEvent.Pre(event.getGuiGraphics())));
+		bus.addListener((RenderHudEvent.Pre event) -> LurkerBus.post(new net.mcreator.midnightlurker.port.bus.RenderGuiEvent.Pre(event.getGuiGraphics())));
 		bus.addListener((ScreenEvent.Render.Post event) -> LurkerBus.post(new net.mcreator.midnightlurker.port.bus.ScreenEvent.Render.Post(event.getScreen(), event.getGuiGraphics())));
 		bus.addListener((ViewportEvent.ComputeFogColor event) -> {
 			var ours = new net.mcreator.midnightlurker.port.bus.ViewportEvent.ComputeFogColor(event.getCamera(), event.getPartialTick(), event.getRed(), event.getGreen(), event.getBlue());
@@ -94,6 +86,32 @@ public final class MidnightlurkerNeoForgeClient {
 					}
 				}, effect);
 			}
+		}
+	}
+
+	/** 26.4: renderers, particle providers and screens are client registries, filled in RegisterEvent */
+	private static void registerClientEntries(RegisterEvent event) {
+		if (event.getRegistryKey() == ClientRegistries.ENTITY_RENDERER) {
+			LurkerBus.post(new net.mcreator.midnightlurker.port.bus.EntityRenderersEvent.RegisterRenderers(new net.mcreator.midnightlurker.port.bus.EntityRenderersEvent.RegisterRenderers.Sink() {
+				@Override
+				public <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
+					event.register(ClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), () -> provider);
+				}
+			}));
+		} else if (event.getRegistryKey() == ClientRegistries.PARTICLE_PROVIDER) {
+			LurkerBus.post(new net.mcreator.midnightlurker.port.bus.RegisterParticleProvidersEvent(new net.mcreator.midnightlurker.port.bus.RegisterParticleProvidersEvent.Sink() {
+				@Override
+				public <T extends ParticleOptions> void register(ParticleType<T> type, ParticleResources.SpriteParticleRegistration<T> registration) {
+					event.register(ClientRegistries.PARTICLE_PROVIDER, BuiltInRegistries.PARTICLE_TYPE.getKey(type), () -> ParticleResources.instantiateSpriteParticleRegistration(type, registration));
+				}
+			}));
+		} else if (event.getRegistryKey() == ClientRegistries.MENU_SCREEN) {
+			LurkerBus.post(new net.mcreator.midnightlurker.port.bus.RegisterMenuScreensEvent(new net.mcreator.midnightlurker.port.bus.RegisterMenuScreensEvent.Sink() {
+				@Override
+				public <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void register(MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, U> constructor) {
+					event.register(ClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(type), () -> constructor);
+				}
+			}));
 		}
 	}
 }

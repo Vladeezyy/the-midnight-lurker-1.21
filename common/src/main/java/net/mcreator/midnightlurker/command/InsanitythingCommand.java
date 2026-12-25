@@ -17,7 +17,7 @@ import net.mcreator.midnightlurker.procedures.SetinsanitycommandProcedure;
 public class InsanitythingCommand {
 	@SubscribeEvent
 	public static void registerCommand(RegisterCommandsEvent event) {
-		event.getDispatcher().register(Commands.literal("midnightlurker:set_insanity_stage_0").requires(Commands.hasPermission(Commands.LEVEL_OWNERS)).executes(arguments -> {
+		event.getDispatcher().register(Commands.literal("midnightlurker:set_insanity_stage_0").requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_OWNERS)).executes(arguments -> {
 			ServerLevel world = arguments.getSource().getLevel();
 			double x = arguments.getSource().getPosition().x();
 			double y = arguments.getSource().getPosition().y();

@@ -4,6 +4,8 @@
  */
 package net.mcreator.midnightlurker.init;
 
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
+
 import net.minecraft.core.registries.Registries;
 
 import net.mcreator.midnightlurker.port.platform.RegistryEntry;
@@ -71,7 +73,7 @@ public class MidnightlurkerModItems {
 	// 1.21.5: one texture per spawn egg (assets/midnightlurker/textures/item/<name>.png, made from the old colors by
 	// tools/spawn_eggs.py) and the entity type in the properties
 	private static RegistryEntry<Item, Item> spawnEgg(String name, RegistryEntry<EntityType<?>, ? extends EntityType<?>> type) {
-		return REGISTRY.register(name, id -> new SpawnEggItem(properties(id).spawnEgg(type.get())));
+		return REGISTRY.register(name, id -> new SpawnEggItem(properties(id).spawns(type.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG)));
 	}
 
 	// 1.21.2: an item knows its id from construction

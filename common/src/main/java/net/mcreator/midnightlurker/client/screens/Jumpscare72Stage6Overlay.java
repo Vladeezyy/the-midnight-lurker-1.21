@@ -1,7 +1,8 @@
 
 package net.mcreator.midnightlurker.client.screens;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+
 
 import net.mcreator.midnightlurker.port.bus.EventBusSubscriber;
 import net.mcreator.midnightlurker.port.bus.SubscribeEvent;
@@ -48,34 +49,34 @@ public class Jumpscare72Stage6Overlay {
 		}
 		if (ShowJump2DStage6Procedure.execute(entity)) {
 			if (JumpscarerFrame30Procedure.execute(entity)) {
-				event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer1stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
+				event.getGuiGraphics().blit(GuiPipeline.TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer1stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
 			}
 			if (JumpscarerFrame29Procedure.execute(entity)) {
-				event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer2stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
+				event.getGuiGraphics().blit(GuiPipeline.TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer2stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
 			}
 			if (JumpscarerFrame28Procedure.execute(entity)) {
-				event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer3stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
+				event.getGuiGraphics().blit(GuiPipeline.TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer3stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
 			}
 			if (JumpscarerFrame27Procedure.execute(entity)) {
-				event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer4stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
+				event.getGuiGraphics().blit(GuiPipeline.TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer4stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
 			}
 			if (JumpscarerFrame26Procedure.execute(entity)) {
-				event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer5stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
+				event.getGuiGraphics().blit(GuiPipeline.TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer5stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
 			}
 			if (JumpscarerFrame25Procedure.execute(entity)) {
-				event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer6stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
+				event.getGuiGraphics().blit(GuiPipeline.TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer6stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
 			}
 			if (JumpscarerFrame24Procedure.execute(entity)) {
-				event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer7stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
+				event.getGuiGraphics().blit(GuiPipeline.TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer7stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
 			}
 			if (JumpscarerFrame23Procedure.execute(entity)) {
-				event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer8stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
+				event.getGuiGraphics().blit(GuiPipeline.TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer8stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
 			}
 			if (JumpscarerFrame22Procedure.execute(entity)) {
-				event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer9stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
+				event.getGuiGraphics().blit(GuiPipeline.TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer9stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
 			}
 			if (JumpscarerFrame21Procedure.execute(entity)) {
-				event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer10stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
+				event.getGuiGraphics().blit(GuiPipeline.TEXTURED, Identifier.parse("midnightlurker:textures/screens/jumpscarer10stage6.png"), posX + -513, posY + -130, 0, 0, 1023, 528, 1023, 528);
 			}
 		}
 	}

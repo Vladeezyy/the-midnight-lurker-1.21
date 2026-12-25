@@ -178,3 +178,27 @@ errors. On 26.3 the first console command after the start fails with "An unexpec
 The split replayed from `mc/26.2`. 26.3: `ServerPlayer.drop(ItemStack, boolean, Prediction)` (Fabric's item toss
 mixin), `SpawnerData` read with its codec (Fabric's reader of the NeoForge biome modifiers, from the Rats port).
 Both loaders: server starts, scene 6/6.
+
+## 26.3 → 26.4 (branch `mc/26.4`, NeoForge 26.4.1.5-beta, Fabric API 0.170.1, GeckoLib 5.6, 2026-12-25)
+Built against 26.4.1; one jar for 26.4 and 26.4.1. The knowledge base's `scripts/port_264.py`, then `tools/port_26_4.py`.
+- Spawn eggs: `spawns(type)` no longer gives a dispenser behavior, `.dispensed(DispenseBehaviorIds.SPAWN_EGG)` does.
+- The phantom head skipped `checkFallDamage`; 26.4 counts the fall before that call, so it resets the fall distance there.
+- Client registrations (renderers, screens, particles) are registry entries (`ClientRegistries`): NeoForge in the
+  `RegisterEvent`, Fabric with `Registry.register`. NeoForge's `openMenu` takes no extra data, the menu provider writes it
+  (`writeClientSideData`); its HUD event is `RenderHudEvent`.
+- Fabric mixins: `Hud.extractRenderState` without the `DeltaTracker`, `FogRenderer.setupFog` with the boss fog flag,
+  `Camera.getFogType`. The access widener no longer opens `MenuScreens.register` (gone).
+- GeckoLib 5.6: `AnimationController.initializeNewAnimation` also takes the `AnimatableManager`.
+- Tests: the scene's timeline follows the server's ticks (on 26.4 the client ran ahead and photographed the stage before
+  it was built); the scripts run through the hang watchdog, stop only the game of their own checkout and use their own port.
+
+Checks on 26.4.1, both loaders: server starts, scene 7/7 (new: the spawn eggs in the vanilla tab). Both servers
+also start on 26.4 (NeoForge 26.4.0.34-beta, Fabric API 0.169.4).
+
+`tools/perf.sh`, ms per server tick, 26.3 / 26.4 on the same Mac with other builds running (the mob counts differ):
+
+| | NeoForge | Fabric |
+|---|---|---|
+| overworld at night, natural spawning | 4.87 / 5.19 | 4.72 / 4.97 |
+| nether, natural spawning | 5.86 / 5.66 | 5.90 / 4.89 |
+| 20 Lurkers around the player | 4.07 / 3.82 | 4.07 / 3.71 |

@@ -17,7 +17,7 @@ import net.mcreator.midnightlurker.procedures.InsanitytimeaddtestProcedure;
 public class InsanitytimeaddCommand {
 	@SubscribeEvent
 	public static void registerCommand(RegisterCommandsEvent event) {
-		event.getDispatcher().register(Commands.literal("midnightlurker:insanity_time_set_below_max").requires(Commands.hasPermission(Commands.LEVEL_OWNERS)).executes(arguments -> {
+		event.getDispatcher().register(Commands.literal("midnightlurker:insanity_time_set_below_max").requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_OWNERS)).executes(arguments -> {
 			ServerLevel world = arguments.getSource().getLevel();
 			double x = arguments.getSource().getPosition().x();
 			double y = arguments.getSource().getPosition().y();

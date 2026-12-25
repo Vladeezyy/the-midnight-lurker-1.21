@@ -1,7 +1,8 @@
 
 package net.mcreator.midnightlurker.client.screens;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+
 
 import net.mcreator.midnightlurker.port.bus.EventBusSubscriber;
 import net.mcreator.midnightlurker.port.bus.SubscribeEvent;
@@ -37,7 +38,7 @@ public class Insanityoverlay6Overlay {
 			z = entity.getZ();
 		}
 		if (Insanityoverlayevent6Procedure.execute(entity)) {
-			event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("midnightlurker:textures/screens/insanityvignette26.png"), 0, 0, 0, 0, w, h, w, h);
+			event.getGuiGraphics().blit(GuiPipeline.TEXTURED, Identifier.parse("midnightlurker:textures/screens/insanityvignette26.png"), 0, 0, 0, 0, w, h, w, h);
 		}
 	}
 }

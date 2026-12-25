@@ -1,5 +1,7 @@
 package net.mcreator.midnightlurker.client.gui;
 
+import net.minecraft.client.gui.GuiPipeline;
+
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
@@ -7,7 +9,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import net.mcreator.midnightlurker.world.inventory.LurkerBookGuiMenu;
@@ -32,10 +33,10 @@ public class LurkerBookGuiScreen extends AbstractContainerScreen<LurkerBookGuiMe
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int gx, int gy, float partialTicks) {
-		super.extractBackground(guiGraphics, gx, gy, partialTicks);
+	public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+		super.extractBackground(guiGraphics);
 
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("midnightlurker:textures/screens/lurkerbook.png"), this.leftPos + -53, this.topPos + -11, 0, 0, 282, 180, 282, 180);
+		guiGraphics.blit(GuiPipeline.TEXTURED, Identifier.parse("midnightlurker:textures/screens/lurkerbook.png"), this.leftPos + -53, this.topPos + -11, 0, 0, 282, 180, 282, 180);
 
 	}
 
@@ -54,7 +55,7 @@ public class LurkerBookGuiScreen extends AbstractContainerScreen<LurkerBookGuiMe
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
 	}
 
 	@Override
